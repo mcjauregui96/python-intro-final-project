@@ -1,36 +1,38 @@
 import requests
 
-API_URL = "https://your-api-url-here.com"  # Replace with your chosen API endpoint
+API_URL = "https://pokeapi.co/api/v2/pokemon/{name}"  # one Pokémon at a time
 
+
+POKEMON_NAMES = ["bulbasaur", "charmander", "squirtle", "pikachu", "eevee"]
 
 def fetch_data():
-    """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
-    try:
-        response = requests.get(API_URL)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error: could not fetch data. {e}")
-        return []
-
+    records = []
+    for name in POKEMON_NAMES:
+        try:
+            url = f"https://pokeapi.co/api/v2/pokemon/{name}"
+            response = requests.get(url)
+            response.raise_for_status()
+            records.append(response.json())
+        except requests.exceptions.RequestException as e:
+            print(f"Could not fetch {name}: {e}")
+    return records
+    
 
 def process_data(data):
     """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
+
+
 
 
 def display_results(results):
     """Print results to the terminal in a readable format."""
-    pass
+    
 
-
+    
+    
 def main():
     data = fetch_data()
-    if not data:
-        return
-
-    records = process_data(data)
-    display_results(records)
+    print(data)
 
 
 if __name__ == "__main__":
