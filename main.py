@@ -2,21 +2,21 @@ import requests
 
 API_URL = "https://pokeapi.co/api/v2/pokemon/{name}"  # one Pokémon at a time
 
-#Selected pokemon names 
-POKEMON_NAMES = ["bulbasaur", "charmander", "squirtle", "pikachu", "eevee"]
 
 def fetch_data():
-    raw = []
-    for name in POKEMON_NAMES: # loop through the list of Pokémon names
-        try:
-            response = requests.get(API_URL.format(name=name), timeout=10)
-            response.raise_for_status()
-            raw.append(response.json())
-        except requests.exceptions.RequestException as e:
-            print(f"Could not fetch {name}: {e}")
-    return raw
-    
 
+    name = input("Enter a Pokémon name: ").strip().lower()
+    
+    try:
+        response = requests.get(API_URL.format(name=name), timeout=10)
+        response.raise_for_status()
+        return [response.json()]
+    except requests.exceptions.RequestException as e:
+        print(f"Could not fetch {name}: {e}")
+        return []
+    
+    
+    
 def process_data(data):
     """Extract and transform the fields you need. Returns a list of dictionaries."""
     records = []

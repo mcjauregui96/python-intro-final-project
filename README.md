@@ -1,16 +1,16 @@
-# [Project Title]
+# [Pokemon-finder]
 
-A brief one- or two-sentence description of what this program does.
+This program will find your favorite pokemon stats.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [PokeApi](https://pokeapi.co/api/v2/pokemon/{name}) API.
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
+   git clone https://github.com/mcjauregui96/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
@@ -32,11 +32,9 @@ This project uses the [API Name](https://api-url-here.com) API.
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+The program will ask the user to enter the name of the pokemon and will display its stats and other characteristics.
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
 
-- **Filter by region** — enter a region name to see all matching records
 - **Look up by name** — enter a name to see details for one specific record
