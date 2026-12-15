@@ -56,7 +56,11 @@ Total            318
 
 ## Option A - Data Visualization
 
-poke_chart() creates a bar chart containing the stats of the pokemon you are searching for. The image will be save with the pokemon's name and timestamp as a PNG file. After the image is created, you must close the window to exit the program.
+# What the chart shows
+poke_chart() creates a bar chart containing the stats of the pokemon you are searching for. The x-axis lists the stat categories (hp, attack,defense,etc); the y-axis is the base stat value.
+The chart is saved as a PNG file including the pokemon's name and timestamp.
+
+Reading the bars left to right shows the Pokemon's profile at a glance. A bar chart is easiest to display the pokemon'stats that will define its battle role.
 
 ## Pokemon data visualization code:
    
@@ -73,3 +77,6 @@ poke_chart() creates a bar chart containing the stats of the pokemon you are sea
     plt.savefig(f"{results[0]['name']}_{timestamp}.png")
     plt.show()
     print(f"Chart saved as {results[0]['name']}_{timestamp}.png")
+
+## Video Link
+https://www.loom.com/share/d7a27808a14341d3994e044b619e6e0b
