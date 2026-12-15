@@ -1,12 +1,11 @@
-import requests
-
+import requests 
+import matplotlib.pyplot as plt
 API_URL = "https://pokeapi.co/api/v2/pokemon/{name}"  # one Pokémon at a time
 
 
 def fetch_data():
-
     name = input("Enter a Pokémon name: ").strip().lower()
-    
+    """Fetch data from the API. Returns a list of JSON objects."""
     try:
         response = requests.get(API_URL.format(name=name), timeout=10)
         response.raise_for_status()
@@ -61,6 +60,17 @@ def display_results(results):
         print(f"Speed:          {p['speed']:>4}")
         print(f"{'Total':<15} {total:>4}")
 
+    # Pokemon data visualization
+    labels = ["hp", "attack", "defense", "special-attack", "special-defense", "speed"]
+    values = [results[0][k] for k in  labels]
+    plt.bar(labels, values)
+    plt.xlabel("Stat Categories")
+    plt.ylabel("Base-Stat Value")
+    plt.title(f'Pokémon Stats: {results[0]["name"].capitalize()}')
+    plt.tight_layout()
+    plt.savefig(f"{results[0]['name']}.png")
+    plt.show()
+    
 
 def main():
     data = fetch_data()
@@ -68,7 +78,7 @@ def main():
         return
     records = process_data(data)
     display_results(records)
-
+    
 
 if __name__ == "__main__":
     main()
