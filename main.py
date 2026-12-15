@@ -1,5 +1,6 @@
 import requests 
 import matplotlib.pyplot as plt
+import datetime
 API_URL = "https://pokeapi.co/api/v2/pokemon/{name}"  # one Pokémon at a time
 
 
@@ -60,17 +61,19 @@ def display_results(results):
         print(f"Speed:          {p['speed']:>4}")
         print(f"{'Total':<15} {total:>4}")
 
+def poke_chart(results):
     # Pokemon data visualization
     labels = ["hp", "attack", "defense", "special-attack", "special-defense", "speed"]
     values = [results[0][k] for k in  labels]
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     plt.bar(labels, values)
     plt.xlabel("Stat Categories")
     plt.ylabel("Base-Stat Value")
     plt.title(f'Pokémon Stats: {results[0]["name"].capitalize()}')
     plt.tight_layout()
-    plt.savefig(f"{results[0]['name']}.png")
+    plt.savefig(f"{results[0]['name']}_{timestamp}.png")
     plt.show()
-    
+    print(f"Chart saved as {results[0]['name']}_{timestamp}.png")
 
 def main():
     data = fetch_data()
@@ -78,7 +81,7 @@ def main():
         return
     records = process_data(data)
     display_results(records)
-    
+    poke_chart(records)
 
 if __name__ == "__main__":
     main()

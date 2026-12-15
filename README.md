@@ -33,6 +33,12 @@ python main.py
 ```
 
 The program will ask the user to enter the name of the pokemon and it will list its stats and other characteristics.
+
+
+## CLI Interactions
+
+
+- **Look up by name** — enter a name to see details for one specific record.
 Ex: 
 Enter a Pokémon name: bulbasaur
 
@@ -48,23 +54,22 @@ Sp. Defense:      65
 Speed:            45
 Total            318
 
-## CLI Interactions
-
-
-- **Look up by name** — enter a name to see details for one specific record
-
 ## Option A - Data Visualization
 
-The program creates a graph containing the stats of the pokemon you are searching for. The image will be save with the pokemon's name as a PNG file. After the image is created, you must close the window to exit the program.
+poke_chart() creates a bar chart containing the stats of the pokemon you are searching for. The image will be save with the pokemon's name and timestamp as a PNG file. After the image is created, you must close the window to exit the program.
 
 ## Pokemon data visualization code:
+   
+   def poke_chart(results):
+    # Pokemon data visualization
     labels = ["hp", "attack", "defense", "special-attack", "special-defense", "speed"]
-    values = [results[0]["hp"], results[0]["attack"], results[0]["defense"], results[0]["special-attack"], results[0]["special-defense"], results[0]["speed"]]
-    
+    values = [results[0][k] for k in  labels]
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     plt.bar(labels, values)
-    plt.xlabel("Stats")
-    plt.ylabel("Count")
+    plt.xlabel("Stat Categories")
+    plt.ylabel("Base-Stat Value")
     plt.title(f'Pokémon Stats: {results[0]["name"].capitalize()}')
     plt.tight_layout()
-    plt.savefig(f"{results[0]['name']}.png")
+    plt.savefig(f"{results[0]['name']}_{timestamp}.png")
     plt.show()
+    print(f"Chart saved as {results[0]['name']}_{timestamp}.png")
